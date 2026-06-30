@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: coupon-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/coupons}
+    username: ${DB_USERNAME:coupons}
+    password: ${DB_PASSWORD:coupons}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+coupon:
+  geoip:
+    base-url: ${GEOIP_BASE_URL:http://ip-api.com}
+    connect-timeout: 2s
+    read-timeout: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

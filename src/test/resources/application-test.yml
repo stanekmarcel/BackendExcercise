@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+coupon:
+  geoip:
+    base-url: http://localhost:0
+    connect-timeout: 1s
+    read-timeout: 1s
